@@ -1,0 +1,21 @@
+# ---- Stage 1: the BUILD SERVER. Full Debian image, all tools,
+#      all dependencies including esbuild. None of this ships.
+FROM node:24 AS build
+WORKDIR /src
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+# ---- Stage 2: the PRODUCTION SERVER. Small Alpine template,
+#      plus ONE file copied from the build server.
+FROM node:24-alpine
+WORKDIR /app
+COPY --from=build /src/dist/server.js ./server.js
+
+# Exercise 4's lessons, built into the template:
+ENV LOG_FILE=/tmp/visits.log
+USER node
+
+EXPOSE 3000
+CMD ["node", "server.js"]

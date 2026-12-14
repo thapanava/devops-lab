@@ -1,11 +1,12 @@
 # DevOps lab log
 
-## 2026-11-01 · Session 1 · Docker install, containers as processes
+## 2026-12-14 · Day 1 · Images and containers
 
-### 1. A container is a host process
-- Predicted:
-- Saw:
+### 1. One image, many containers
+- Saw: two containers 81.9 kB each (virtual 177 MB); after the change web1 = 115 kB, web2 unchanged;
+  web2 still had index.html; recreated web1 had index.html back and new.html gone
 - Why:
+- Surprise: docker ps hides stopped containers (use -a); a stopped container keeps its changes until rm
 
 ### 4. Default --memory allows double, via swap
 - Predicted: --memory-swap 50m would halve total-vm
